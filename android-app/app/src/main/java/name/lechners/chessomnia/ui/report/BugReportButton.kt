@@ -85,10 +85,12 @@ private fun BugReportDialog(
             Button(onClick = {
                 val text = buildReport(description)
                 val intent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
+                    type = "application/zip"
                     putExtra(Intent.EXTRA_EMAIL, arrayOf(REPORT_EMAIL))
                     putExtra(Intent.EXTRA_SUBJECT, subject)
-                    putExtra(Intent.EXTRA_TEXT, text)
+                    putExtra(Intent.EXTRA_TEXT, text.takeLast(4000))
+                    putExtra(Intent.EXTRA_STREAM, ReportAttachments.zipUri(context, text))
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 context.startActivity(Intent.createChooser(intent, chooserTitle))
                 onShare()

@@ -52,7 +52,7 @@
     <string name="settings_keep_screen_on_desc">El dispositivo no se apagará durante una partida.</string>
 
     <string name="settings_section_bugreport">Informar de un problema</string>
-    <string name="settings_bugreport_desc">Envía la partida actual con todas sus jugadas como texto sin formato a una app de tu elección — suficiente para reproducir exactamente una posición discutida.</string>
+    <string name="settings_bugreport_desc">Envía la partida actual con todas sus jugadas y capturas de pantalla, en un ZIP, a una app de tu elección — suficiente para reproducir exactamente una posición discutida.</string>
 
     <string name="settings_section_about">Acerca de</string>
     <string name="settings_about_desc">Chessomnia sustituye al tablero físico de ajedrez — juega contra alguien en la misma mesa o contra el dispositivo. No hay evaluación de posición ni sugerencia de jugadas.</string>
@@ -144,7 +144,7 @@
     <string name="bugreport_title">Informar de un problema</string>
     <string name="bugreport_prompt">¿Qué ha pasado? Cuanto más preciso, mejor — por ejemplo, \"las negras estaban en jaque mate y la app no se dio cuenta\".</string>
     <string name="bugreport_placeholder">Descripción</string>
-    <string name="bugreport_included">Se incluye: todas las jugadas de la partida actual, la posición actual junto con todas las jugadas legales en ella, la versión de la app y el modelo del dispositivo. Sin datos personales.</string>
+    <string name="bugreport_included">Se incluye un ZIP con todas las jugadas de la partida actual, la posición actual junto con todas las jugadas legales en ella, la versión de la app, el modelo del dispositivo y capturas de pantalla de la app. Sin datos personales.</string>
     <string name="bugreport_share">Compartir</string>
     <string name="bugreport_subject">Informe de error de Chessomnia</string>
     <string name="bugreport_chooser">Compartir informe de error</string>

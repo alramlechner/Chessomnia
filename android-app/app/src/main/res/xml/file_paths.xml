@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the cache: that's where chessomnia-report.zip (bug report) lands. -->
+<paths>
+    <cache-path name="reports" path="." />
+</paths>

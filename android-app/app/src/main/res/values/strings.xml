@@ -57,7 +57,7 @@
     <string name="settings_keep_screen_on_desc">The device will not switch off during a game.</string>
 
     <string name="settings_section_bugreport">Report a problem</string>
-    <string name="settings_bugreport_desc">Sends the current game with all its moves as plain text to an app of your choice — enough to reproduce a disputed position exactly.</string>
+    <string name="settings_bugreport_desc">Sends the current game with all its moves, plus screenshots, as a ZIP to an app of your choice — enough to reproduce a disputed position exactly.</string>
 
     <string name="settings_section_about">About</string>
     <string name="settings_about_desc">Chessomnia replaces the physical chess board — play someone at the same table, or the device. There is no position evaluation and no move suggestion.</string>
@@ -150,7 +150,7 @@
     <string name="bugreport_title">Report a problem</string>
     <string name="bugreport_prompt">What happened? The more precise, the better — for example \"Black was checkmated and the app did not notice\".</string>
     <string name="bugreport_placeholder">Description</string>
-    <string name="bugreport_included">Included: every move of the current game, the current position together with all moves legal in it, the app version and the device model. No personal data.</string>
+    <string name="bugreport_included">Included: a ZIP with every move of the current game, the current position together with all moves legal in it, the app version, the device model and screenshots of the app. No personal data.</string>
     <string name="bugreport_share">Share</string>
     <string name="bugreport_subject">Chessomnia bug report</string>
     <string name="bugreport_chooser">Share bug report</string>

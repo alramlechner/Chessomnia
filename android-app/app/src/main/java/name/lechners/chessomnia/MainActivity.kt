@@ -94,7 +94,11 @@ class MainActivity : ComponentActivity() {
 
                         Screen.GAME -> GameScreen(
                             vm = gameViewModel,
-                            onExit = { screen = Screen.HOME },
+                            onExit = {
+                                name.lechners.chessomnia.ui.report.ReportAttachments
+                                    .rememberGameFrame(this@MainActivity)
+                                screen = Screen.HOME
+                            },
                             modifier = Modifier.safeDrawingPadding(),
                         )
 
