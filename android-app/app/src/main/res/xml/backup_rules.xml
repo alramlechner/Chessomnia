@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 (API 30): the only file that is backed up is the preferences file with
+     settings and the running game. Everything else stays out. -->
+<full-backup-content>
+    <include domain="sharedpref" path="chessomnia.xml" />
+</full-backup-content>

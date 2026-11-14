@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project
 uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.6] — 2026-11-14
+
+### Added
+- **Android Auto Backup.** Settings and the running game are now included in the
+  Google backup and in device-to-device transfer, so they survive a new device.
+  Nothing else is backed up.
+
 ## [1.3.4] — 2026-10-30
 
 ### Changed
