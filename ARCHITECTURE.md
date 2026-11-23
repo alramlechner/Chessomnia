@@ -95,9 +95,9 @@ The tablet lies flat between the players. Almost the entire layout follows from 
 | | |
 |---|---|
 | Language / UI | Kotlin 2.2.21, Jetpack Compose (BOM 2026.06.01), Material 3 |
-| AGP / Gradle | 8.13.2 / 8.14.5 |
+| AGP / Gradle | 8.13.2 / 9.5.0 |
 | SDK | `minSdk 30` (Android 11), `compileSdk`/`targetSdk` 36 |
-| JDK | **Java 17 required** |
+| JDK | 17+ (build runs on 25; Gradle 8.x cannot start on 25, hence Gradle 9.5.0) |
 | Dependencies | Compose, Navigation, Lifecycle ViewModel, kotlinx.serialization, JUnit. **No Room, no WorkManager, no Play Services** |
 
 ⚠️ **The AndroidX versions are pinned deliberately.** Newer releases (core-ktx ≥ 1.18,
@@ -657,7 +657,7 @@ reaches the APK. Details in `tools/README.md`.
 
 | Topic | Detail |
 |---|---|
-| **Java 17 required** | Newer JDKs crash the Kotlin compiler in this configuration. |
+| **Gradle 9.5.x ceiling** | Gradle 8.x cannot run on JDK 25; Gradle 9.6+ removed an internal API used by AGP 8.x. Stay on 9.5.x until AGP 9. |
 | **AndroidX versions are pinned** | See the note under *Technical frame*. Bumping one library alone breaks the build against `compileSdk 36`. |
 | **R8 + kotlinx-serialization** | Keep rules are in `proguard-rules.pro`. A missing keep only shows up in the release APK — that is, in the one that ships. Build `assembleRelease` before releasing, not just `assembleDebug`. |
 | **`Side`, not `Color`** | In the rule engine White/Black is `Side`. `Color` would collide with `androidx.compose.ui.graphics.Color` and force an import alias in every UI file. |

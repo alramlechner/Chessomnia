@@ -137,7 +137,7 @@ data is the least reliable source in chess.
 
 ## Building
 
-Requires **JDK 17** and the Android SDK.
+Requires **JDK 17 or newer** (tested with 25; Gradle 9.5.0 via wrapper) and the Android SDK.
 
 ```bash
 cd android-app
@@ -162,7 +162,7 @@ succeeds but is wrong, and the Play Console steps — is written up in
 | | |
 |---|---|
 | Language / UI | Kotlin 2.2, Jetpack Compose, Material 3 |
-| AGP / Gradle | 8.13.2 / 8.14.5 |
+| AGP / Gradle | 8.13.2 / 9.5.0 |
 | SDK | `minSdk 30` (Android 11), `compileSdk`/`targetSdk` 36 |
 | Dependencies | Compose, Navigation, Lifecycle ViewModel, kotlinx.serialization. No Room, no WorkManager, no Google Play Services |
 
