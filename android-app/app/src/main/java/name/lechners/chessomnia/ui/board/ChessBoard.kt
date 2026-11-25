@@ -77,7 +77,7 @@ fun ChessBoard(
      */
     piecesHidden: Boolean = false,
 ) {
-    val painters = rememberPiecePainters()
+    val painters = rememberPiecePainters(PieceAssets.LocalCatPieces.current)
     val textMeasurer = rememberTextMeasurer()
     val tap = rememberUpdatedState(onSquareTap)
     // The gesture detector is built only once; without this indirection it would keep
@@ -169,13 +169,13 @@ fun ChessBoard(
 }
 
 @Composable
-private fun rememberPiecePainters(): Map<Piece, VectorPainter> {
+private fun rememberPiecePainters(cats: Boolean): Map<Piece, VectorPainter> {
     // A fixed order across every composition - the precondition for
     // rememberVectorPainter staying stable inside a loop.
     val entries = Piece.entries
     val painters = ArrayList<VectorPainter>(entries.size)
     for (piece in entries) {
-        painters += rememberVectorPainter(ImageVector.vectorResource(PieceAssets.drawableOf(piece)))
+        painters += rememberVectorPainter(ImageVector.vectorResource(PieceAssets.drawableOf(piece, cats)))
     }
     return entries.indices.associate { entries[it] to painters[it] }
 }

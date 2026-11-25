@@ -60,6 +60,9 @@ class MainActivity : ComponentActivity() {
                     screen = if (screen == Screen.LICENSES) Screen.SETTINGS else Screen.HOME
                 }
 
+                androidx.compose.runtime.CompositionLocalProvider(
+                    name.lechners.chessomnia.ui.board.PieceAssets.LocalCatPieces provides settings.catPieces,
+                ) {
                 Surface(Modifier.fillMaxSize()) {
                     when (screen) {
                         // Switching to the menu does NOT end the game - the ViewModel
@@ -116,6 +119,7 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.safeDrawingPadding(),
                         )
                     }
+                }
                 }
             }
         }

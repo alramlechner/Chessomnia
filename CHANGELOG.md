@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project
 uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] — 2026-11-25
+
+### Added
+- **Cat pieces.** A new switch in the settings replaces the classic pieces with cats.
+  Each type keeps its own silhouette so the set stays readable at a glance: the king
+  wears a tall crown with a cross, the queen a lower crown with pearls and a bow, the
+  rook a battlemented turret, the bishop a mitre, the knight a plumed helmet, and the
+  pawn is the plain, smaller cat. White plays cream cats, Black plays dark ones. The
+  choice only changes how things look - no rule depends on it.
+
 ## [1.3.6] — 2026-11-14
 
 ### Added

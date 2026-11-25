@@ -76,6 +76,7 @@ class ChessomniaPrefs(context: Context) {
         boardBottomSide = if (prefs.getBoolean(KEY_BOTTOM_IS_WHITE, true)) Side.WHITE else Side.BLACK,
         allowTakeback = prefs.getBoolean(KEY_ALLOW_TAKEBACK, true),
         keepScreenOn = prefs.getBoolean(KEY_KEEP_SCREEN_ON, true),
+        catPieces = prefs.getBoolean(KEY_CAT_PIECES, false),
         // An unknown level falls back to the default rather than throwing: a level that a
         // later version renames must not make the app unable to start.
         opponentLevel = prefs.getString(KEY_OPPONENT_LEVEL, null)
@@ -92,6 +93,7 @@ class ChessomniaPrefs(context: Context) {
             .putBoolean(KEY_BOTTOM_IS_WHITE, s.boardBottomSide == Side.WHITE)
             .putBoolean(KEY_ALLOW_TAKEBACK, s.allowTakeback)
             .putBoolean(KEY_KEEP_SCREEN_ON, s.keepScreenOn)
+            .putBoolean(KEY_CAT_PIECES, s.catPieces)
             .putString(KEY_OPPONENT_LEVEL, s.opponentLevel.name)
             .putBoolean(KEY_OPPONENT_HUMAN_WHITE, s.opponentHumanPlaysWhite)
             .apply()
@@ -114,6 +116,7 @@ class ChessomniaPrefs(context: Context) {
 
     private companion object {
         const val KEY_CLOCK_ENABLED = "clock_enabled"
+        const val KEY_CAT_PIECES = "cat_pieces"
         const val KEY_HINTS = "show_hints"
         const val KEY_COORDS = "show_coordinates"
         const val KEY_BOTTOM_IS_WHITE = "board_bottom_is_white"

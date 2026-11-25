@@ -52,6 +52,9 @@
     <string name="settings_allow_takeback_title">Allow taking moves back</string>
     <string name="settings_allow_takeback_desc">Shows the undo button during a game. Taking a move back always asks first.</string>
 
+    <string name="settings_section_pieces">Pieces</string>
+    <string name="settings_cat_pieces_title">Cat pieces</string>
+    <string name="settings_cat_pieces_desc">Play with cats instead of the classic chess pieces: king, queen, rook, bishop, knight and pawn each wear their own headgear, so they stay easy to tell apart.</string>
     <string name="settings_section_screen">Display</string>
     <string name="settings_keep_screen_on_title">Keep the screen on</string>
     <string name="settings_keep_screen_on_desc">The device will not switch off during a game.</string>

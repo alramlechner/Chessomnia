@@ -37,7 +37,7 @@ fun CapturedRow(
     ) {
         for (piece in captured) {
             Image(
-                painter = painterResource(PieceAssets.drawableOf(piece)),
+                painter = painterResource(PieceAssets.drawableOf(piece, PieceAssets.LocalCatPieces.current)),
                 contentDescription = null,
                 modifier = Modifier.size(24.dp).rotate(if (rotated) 180f else 0f),
             )

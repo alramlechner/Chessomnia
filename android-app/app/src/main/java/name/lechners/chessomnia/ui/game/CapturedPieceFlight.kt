@@ -114,7 +114,7 @@ fun CapturedPieceFlight(
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Image(
-            painter = painterResource(PieceAssets.drawableOf(piece)),
+            painter = painterResource(PieceAssets.drawableOf(piece, PieceAssets.LocalCatPieces.current)),
             contentDescription = stringResource(
                 R.string.capture_spotlight, stringResource(pieceNameRes(piece.type)),
             ),

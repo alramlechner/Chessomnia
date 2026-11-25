@@ -80,7 +80,7 @@ fun PromotionOverlay(
                             modifier = Modifier.clickable { onChoose(type) },
                         ) {
                             Image(
-                                painter = painterResource(PieceAssets.drawableOf(Piece.of(side, type))),
+                                painter = painterResource(PieceAssets.drawableOf(Piece.of(side, type), PieceAssets.LocalCatPieces.current)),
                                 contentDescription = stringResource(pieceNameRes(type)),
                                 modifier = Modifier.size(78.dp).padding(6.dp),
                             )

@@ -28,6 +28,8 @@ data class Settings(
      */
     val allowTakeback: Boolean = true,
     val keepScreenOn: Boolean = true,
+    /** Cat pieces instead of the Staunton set. Purely cosmetic - no rule depends on it. */
+    val catPieces: Boolean = false,
     /**
      * What the "play against the device" dialog preselects. Only a convenience - which
      * opponent a game actually has is stored with the game itself, see [OpponentConfig].
