@@ -1,0 +1,1 @@
+Neu: Sprache in den Einstellungen wählbar (Englisch, Deutsch oder Spanisch). „Automatisch“ folgt wie bisher dem Gerät.

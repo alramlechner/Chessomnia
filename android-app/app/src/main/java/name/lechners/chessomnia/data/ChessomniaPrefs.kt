@@ -20,7 +20,7 @@ import name.lechners.chessomnia.rules.Side
  */
 class ChessomniaPrefs(context: Context) {
 
-    private val prefs = context.getSharedPreferences("chessomnia", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
     private val _settings: MutableStateFlow<Settings>
@@ -77,6 +77,7 @@ class ChessomniaPrefs(context: Context) {
         allowTakeback = prefs.getBoolean(KEY_ALLOW_TAKEBACK, true),
         keepScreenOn = prefs.getBoolean(KEY_KEEP_SCREEN_ON, true),
         catPieces = prefs.getBoolean(KEY_CAT_PIECES, false),
+        language = AppLanguage.of(prefs.getString(KEY_LANGUAGE, null)),
         // An unknown level falls back to the default rather than throwing: a level that a
         // later version renames must not make the app unable to start.
         opponentLevel = prefs.getString(KEY_OPPONENT_LEVEL, null)
@@ -94,6 +95,7 @@ class ChessomniaPrefs(context: Context) {
             .putBoolean(KEY_ALLOW_TAKEBACK, s.allowTakeback)
             .putBoolean(KEY_KEEP_SCREEN_ON, s.keepScreenOn)
             .putBoolean(KEY_CAT_PIECES, s.catPieces)
+            .putString(KEY_LANGUAGE, s.language.name)
             .putString(KEY_OPPONENT_LEVEL, s.opponentLevel.name)
             .putBoolean(KEY_OPPONENT_HUMAN_WHITE, s.opponentHumanPlaysWhite)
             .apply()
@@ -114,23 +116,30 @@ class ChessomniaPrefs(context: Context) {
         return runCatching { json.decodeFromString(GameSnapshot.serializer(), raw) }.getOrNull()
     }
 
-    private companion object {
-        const val KEY_CLOCK_ENABLED = "clock_enabled"
-        const val KEY_CAT_PIECES = "cat_pieces"
-        const val KEY_HINTS = "show_hints"
-        const val KEY_COORDS = "show_coordinates"
-        const val KEY_BOTTOM_IS_WHITE = "board_bottom_is_white"
-        const val KEY_ALLOW_TAKEBACK = "allow_takeback"
+    companion object {
+        /** For attachBaseContext, which runs before anything else of the app is reachable. */
+        fun readLanguage(context: Context): AppLanguage = AppLanguage.of(
+            context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY_LANGUAGE, null)
+        )
+
+        private const val FILE = "chessomnia"
+        private const val KEY_LANGUAGE = "language"
+        private const val KEY_CLOCK_ENABLED = "clock_enabled"
+        private const val KEY_CAT_PIECES = "cat_pieces"
+        private const val KEY_HINTS = "show_hints"
+        private const val KEY_COORDS = "show_coordinates"
+        private const val KEY_BOTTOM_IS_WHITE = "board_bottom_is_white"
+        private const val KEY_ALLOW_TAKEBACK = "allow_takeback"
 
         /** Only still here for migration v4 (the cleanup). */
-        const val KEY_CONFIRM_TAKEBACK = "confirm_takeback"
-        const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
+        private const val KEY_CONFIRM_TAKEBACK = "confirm_takeback"
+        private const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
         /** Only still here for migration v3 (the cleanup). */
-        const val KEY_ORIENTATION = "screen_orientation"
-        const val KEY_OPPONENT_LEVEL = "opponent_level"
-        const val KEY_OPPONENT_HUMAN_WHITE = "opponent_human_white"
-        const val KEY_GAME = "current_game"
-        const val KEY_SETTINGS_VERSION = "settings_version"
-        const val SETTINGS_VERSION = 4
+        private const val KEY_ORIENTATION = "screen_orientation"
+        private const val KEY_OPPONENT_LEVEL = "opponent_level"
+        private const val KEY_OPPONENT_HUMAN_WHITE = "opponent_human_white"
+        private const val KEY_GAME = "current_game"
+        private const val KEY_SETTINGS_VERSION = "settings_version"
+        private const val SETTINGS_VERSION = 4
     }
 }

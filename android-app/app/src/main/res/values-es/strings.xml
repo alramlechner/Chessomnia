@@ -50,6 +50,8 @@
     <string name="settings_section_pieces">Piezas</string>
     <string name="settings_cat_pieces_title">Piezas de gatos</string>
     <string name="settings_cat_pieces_desc">Juega con gatos en lugar de las piezas clásicas: rey, reina, torre, alfil, caballo y peón llevan cada uno su propio tocado, así que se distinguen fácilmente.</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_auto">Automático</string>
     <string name="settings_section_screen">Pantalla</string>
     <string name="settings_keep_screen_on_title">Mantener la pantalla encendida</string>
     <string name="settings_keep_screen_on_desc">El dispositivo no se apagará durante una partida.</string>

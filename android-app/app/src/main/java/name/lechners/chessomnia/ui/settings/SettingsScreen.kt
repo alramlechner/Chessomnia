@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import name.lechners.chessomnia.R
+import name.lechners.chessomnia.data.AppLanguage
 import name.lechners.chessomnia.data.Settings
 import name.lechners.chessomnia.ui.report.BugReportButton
 
@@ -50,6 +51,23 @@ fun SettingsScreen(
         }
 
         Spacer(Modifier.height(20.dp))
+
+        Section(R.string.settings_language) {
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                AppLanguage.entries.forEach { language ->
+                    FilterChip(
+                        selected = language == settings.language,
+                        onClick = { onChange { it.copy(language = language) } },
+                        label = {
+                            Text(language.label ?: stringResource(R.string.settings_language_auto), maxLines = 1)
+                        },
+                    )
+                }
+            }
+        }
 
         Section(R.string.settings_section_clock) {
             SwitchRow(

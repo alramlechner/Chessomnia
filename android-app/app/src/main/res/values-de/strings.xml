@@ -50,6 +50,8 @@
     <string name="settings_section_pieces">Figuren</string>
     <string name="settings_cat_pieces_title">Katzenfiguren</string>
     <string name="settings_cat_pieces_desc">Mit Katzen statt der klassischen Schachfiguren spielen: Katzenkönig, Katzenkönigin, Turm, Läufer, Springer und Bauer tragen jeweils ihre eigene Kopfbedeckung und bleiben so leicht zu unterscheiden.</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_language_auto">Automatisch</string>
     <string name="settings_section_screen">Bildschirm</string>
     <string name="settings_keep_screen_on_title">Bildschirm anlassen</string>
     <string name="settings_keep_screen_on_desc">Während einer Partie schaltet sich das Gerät nicht ab.</string>

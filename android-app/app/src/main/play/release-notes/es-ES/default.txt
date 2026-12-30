@@ -1,0 +1,1 @@
+Novedad: elige el idioma en los ajustes (inglés, alemán o español). «Automático» sigue el del dispositivo, como hasta ahora.

@@ -466,6 +466,16 @@ is not the same as giving up the feature, so translating one into the other woul
 words in the user's mouth. Everyone starts with takebacks allowed, which is the old
 effective behaviour anyway.
 
+### Language
+
+`Settings.language` defaults to `AUTO` (follow the device). Any other choice is laid over the
+device's locale in `MainActivity.attachBaseContext`, and changing it recreates the activity.
+It is the app's own preference because Android's per-app languages need Android 13.
+
+⚠️ `bundle { language { enableSplit = false } }` must stay: with language splits Play only
+installs the device's languages, and a language chosen in the app would silently show English.
+A locally installed APK contains all languages and does not reveal the mistake.
+
 ## Back navigation
 
 `BackHandler` in two places, and the order matters. `GameScreen` claims back while

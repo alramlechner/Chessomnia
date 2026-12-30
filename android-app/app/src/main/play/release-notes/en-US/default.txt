@@ -1,0 +1,1 @@
+New: choose the language in the settings (English, German or Spanish). "Automatic" follows the device as before.

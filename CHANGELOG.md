@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project
 uses [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] — 2026-12-30
+
+### Added
+- **Choose the language in the settings.** Chessomnia can be switched to English, German or
+  Spanish regardless of the device language. The default stays "Automatic", which follows
+  the device as before.
+
 ## [1.4.0] — 2026-11-25
 
 ### Added

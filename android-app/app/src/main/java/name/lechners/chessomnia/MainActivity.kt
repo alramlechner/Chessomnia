@@ -1,5 +1,7 @@
 package name.lechners.chessomnia
 
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -13,6 +15,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import name.lechners.chessomnia.data.AppLanguage
+import name.lechners.chessomnia.data.ChessomniaPrefs
 import name.lechners.chessomnia.data.OpponentConfig
 import name.lechners.chessomnia.rules.Side
 import name.lechners.chessomnia.ui.about.LicensesScreen
@@ -21,6 +25,7 @@ import name.lechners.chessomnia.ui.game.GameViewModel
 import name.lechners.chessomnia.ui.home.HomeScreen
 import name.lechners.chessomnia.ui.settings.SettingsScreen
 import name.lechners.chessomnia.ui.theme.ChessomniaTheme
+import java.util.Locale
 
 private enum class Screen { HOME, GAME, SETTINGS, LICENSES }
 
@@ -28,6 +33,30 @@ class MainActivity : ComponentActivity() {
 
     private val app: ChessomniaApp get() = application as ChessomniaApp
     private val gameViewModel: GameViewModel by viewModels { GameViewModel.Factory(app.prefs, app.appInfo) }
+
+    /** The language this instance was created with; a different choice needs a new one. */
+    private var appliedLanguage = AppLanguage.AUTO
+
+    /**
+     * Puts the chosen language over the device's. Own preference rather than Android's
+     * per-app languages, because those only exist from Android 13 and minSdk is 30.
+     *
+     * Only the locale is set in the override: a full copy of the configuration would also
+     * freeze orientation and size, which this activity handles without being recreated.
+     * fontScale has to be 0 ("undefined") for the same reason.
+     */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        appliedLanguage = ChessomniaPrefs.readLanguage(newBase)
+        appliedLanguage.tag?.let { tag ->
+            applyOverrideConfiguration(
+                Configuration().apply {
+                    fontScale = 0f
+                    setLocale(Locale.forLanguageTag(tag))
+                }
+            )
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // targetSdk 36 enforces edge-to-edge; without safeDrawingPadding content
@@ -45,6 +74,10 @@ class MainActivity : ComponentActivity() {
                 val settings by app.prefs.settings.collectAsState()
                 val gameState by gameViewModel.ui.collectAsState()
                 var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
+
+                LaunchedEffect(settings.language) {
+                    if (settings.language != appliedLanguage) recreate()
+                }
 
                 if (screen == Screen.GAME && settings.keepScreenOn) {
                     DisposableEffect(Unit) {
